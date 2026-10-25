@@ -1,0 +1,55 @@
+﻿@model Apartment_Management_System.Models.Resident
+
+<div class="container">
+    <h2>Create Resident</h2>
+    <form asp-action="Create" method="post">
+        <div>
+            <label asp-for="Flat_Number" class="form-label"></label>
+            <input asp-for="Flat_Number" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Resident_Type" class="form-label"></label>
+            <input asp-for="Resident_Type" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Owner_Name" class="form-label"></label>
+            <input asp-for="Owner_Name" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Regn_Date" class="form-label"></label>
+            <input asp-for="Regn_Date" type="date" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Flat_Type" class="form-label"></label>
+            <input asp-for="Flat_Type" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Sqft" class="form-label"></label>
+            <input asp-for="Sqft" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Alt_Address" class="form-label"></label>
+            <input asp-for="Alt_Address" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Mobile_Number" class="form-label"></label>
+            <input asp-for="Mobile_Number" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="First_Payment" class="form-label"></label>
+            <input asp-for="First_Payment" type="date" class="form-control" />
+        </div>
+        <div>
+            <label asp-for="Remarks" class="form-label"></label>
+            <textarea asp-for="Remarks" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Resident</button>
+
+    </form>
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+</div>

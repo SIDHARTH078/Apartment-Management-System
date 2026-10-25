@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Apartment_Management_System.Models.Resident>
+
+<h2>Residents</h2>
+
+<div class="container">
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Flat Number</th>
+                <th>Resident Type</th>
+                <th>Name</th>
+                <th>Registration Date</th>
+                <th>Flat Type</th>
+                <th>Sqft</th>
+                <th>Mobile Number</th>
+                <th>Email</th>
+                <th>First Payment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var residents in Model)
+            {
+                <tr>
+                    <td>@residents.Flat_Number</td>
+                    <td>@residents.Resident_Type</td>
+                    <td>@residents.Owner_Name</td>
+                    <td>@residents.Regn_Date.ToString("yyyy-MM-dd")</td>
+                    <td>@residents.Flat_Type</td>
+                    <td>@residents.Sqft</td>
+                    <td>@residents.Mobile_Number</td>
+                    <td>@residents.Email</td>
+                    <td>@residents.First_Payment.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
