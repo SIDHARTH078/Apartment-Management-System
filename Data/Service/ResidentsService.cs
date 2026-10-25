@@ -22,6 +22,12 @@ namespace Apartment_Management_System.Data.Service
             return residents;
         }
 
-       
+        public async Task Update(Resident resident)
+        {
+            _context.Residents.Update(resident);
+            await _context.SaveChangesAsync();
+        }
+
+
     }
 }
