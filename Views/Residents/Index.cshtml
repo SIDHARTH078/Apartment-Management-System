@@ -1,6 +1,11 @@
 ﻿@model IEnumerable<Apartment_Management_System.Models.Resident>
 
 <h2>Residents</h2>
+<a asp-controller="Residents"
+   asp-action="Create"
+   class="btn btn-primary mb-3">
+    Add Resident
+</a>
 
 <div class="container">
     <table class="table table-bordered">
@@ -15,6 +20,7 @@
                 <th>Mobile Number</th>
                 <th>Email</th>
                 <th>First Payment</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -30,6 +36,21 @@
                     <td>@residents.Mobile_Number</td>
                     <td>@residents.Email</td>
                     <td>@residents.First_Payment.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        <a asp-controller="Residents"
+                           asp-action="Edit"
+                           asp-route-id="@residents.Flat_Number"
+                           class="btn btn-warning">Edit</a>
+
+                        <form asp-controller="Residents"
+                              asp-action="Delete"
+                              asp-route-id="@residents.Flat_Number"
+                              method="post">
+                            <button type="submit" class="btn btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>
