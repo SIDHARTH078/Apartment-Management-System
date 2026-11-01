@@ -40,6 +40,10 @@
             <label asp-for="First_Payment" class="form-label"></label>
             <input asp-for="First_Payment" type="date" class="form-control" />
         </div>
+        <div>
+            <label asp-for="Remarks" class="form-label"></label>
+            <textarea asp-for="Remarks" class="form-control"></textarea>
+        </div>
         
         <button type="submit" class="btn btn-primary">Update Resident</button>
         <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>

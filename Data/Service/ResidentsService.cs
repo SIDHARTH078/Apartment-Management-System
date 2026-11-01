@@ -16,16 +16,27 @@ namespace Apartment_Management_System.Data.Service
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<Resident>> GetAll()
-        {
-            var residents = await _context.Residents.ToListAsync();
-            return residents;
-        }
 
         public async Task Update(Resident resident)
         {
             _context.Residents.Update(resident);
             await _context.SaveChangesAsync();
+        }
+        public async Task Delete(string id)
+        {
+            var resident = await _context.Residents.FindAsync(id);
+
+            if (resident != null)
+            {
+                _context.Residents.Remove(resident);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<IEnumerable<Resident>> GetAll()
+        {
+            var residents = await _context.Residents.ToListAsync();
+            return residents;
         }
 
 

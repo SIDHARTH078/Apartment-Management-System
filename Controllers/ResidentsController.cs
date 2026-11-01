@@ -15,6 +15,7 @@ namespace Apartment_Management_System.Controllers
             _residentsServices = residentsServices;
         }
 
+        //view method//
         public async Task<IActionResult> Index()
         {
             var residents = await _residentsServices.GetAll();
@@ -26,6 +27,8 @@ namespace Apartment_Management_System.Controllers
             return View();
         }
 
+
+        //create method//
         [HttpPost]
         public async Task<IActionResult> Create(Resident resident)
         {
@@ -38,7 +41,17 @@ namespace Apartment_Management_System.Controllers
             return View(resident);
         }
 
+        //edit method//
         [HttpGet]
+        public async Task<IActionResult> Edit(string id)
+        {
+            var residents = await _residentsServices.GetAll();
+            var resident = residents.FirstOrDefault(r => r.Flat_Number == id);
+
+            return View(resident);
+        }
+
+
         [HttpPost]
         public async Task<IActionResult> Edit(Resident resident)
         {
@@ -50,5 +63,26 @@ namespace Apartment_Management_System.Controllers
 
             return View(resident);
         }
+
+        //delete method//
+        [HttpGet]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(string id)
+        {
+            var residents = await _residentsServices.GetAll();
+            var resident = residents.FirstOrDefault(r => r.Flat_Number == id);
+
+            if (resident == null)
+                return NotFound();
+
+            return View(resident);
+        }
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(string id)
+        {
+            await _residentsServices.Delete(id);
+            return RedirectToAction("Index");
+        }
+
     }
 }

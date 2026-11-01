@@ -1,0 +1,17 @@
+﻿@model Apartment_Management_System.Models.Resident
+
+<h2>Delete Resident</h2>
+
+<p>Are you sure you want to delete <strong>@Model.Owner_Name</strong>?</p>
+
+<div>
+    <p>Flat Number: @Model.Flat_Number</p>
+    <p>Mobile Number: @Model.Mobile_Number</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="id" value="@Model.Flat_Number" />
+
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
