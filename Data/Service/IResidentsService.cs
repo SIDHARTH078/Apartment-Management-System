@@ -7,6 +7,7 @@ namespace Apartment_Management_System.Data.Service
         Task Add(Resident resident);
         Task Update(Resident resident);
         Task Delete(string id);
+        IQueryable GetChartData();
 
     }
 }

@@ -38,6 +38,17 @@ namespace Apartment_Management_System.Data.Service
             var residents = await _context.Residents.ToListAsync();
             return residents;
         }
+        public IQueryable GetChartData()
+        {
+            var data = _context.Residents
+                             .GroupBy(e => e.Resident_Type)
+                             .Select(g => new
+                             {
+                                 Resident_Type  = g.Key,
+                                 Total = g.Sum(e => e.Sqft)
+                             });
+            return data;
+        }
 
 
     }

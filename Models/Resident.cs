@@ -6,18 +6,18 @@ namespace Apartment_Management_System.Models
     {
         [Key]
         [StringLength(4)]
-        public string Flat_Number { get; set; }
+        public required string Flat_Number { get; set; }
         [Required]
         [StringLength(7)]
-        public string Resident_Type { get; set; }
+        public required string Resident_Type { get; set; }
         [Required]
         [StringLength(50)]
-        public string Owner_Name { get; set; }
+        public required string Owner_Name { get; set; }
         [Required]
         public DateOnly Regn_Date { get; set; }
         [Required]
         [StringLength(12)]
-        public string Flat_Type { get; set; }
+        public required string Flat_Type { get; set; }
         [Required]
         public int Sqft { get; set; }
         [Required]

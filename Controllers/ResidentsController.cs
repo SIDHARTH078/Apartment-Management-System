@@ -78,10 +78,16 @@ namespace Apartment_Management_System.Controllers
             return View(resident);
         }
         [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
             await _residentsServices.Delete(id);
             return RedirectToAction("Index");
+        }
+        [HttpGet]
+        public IActionResult GetChartData()
+        {
+            return Json(_residentsServices.GetChartData());
         }
 
     }
