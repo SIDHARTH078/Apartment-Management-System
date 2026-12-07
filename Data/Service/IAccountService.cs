@@ -10,5 +10,6 @@ namespace Apartment_Management_System.Data.Service
         Task<SignInResult> LoginAsync(string email, string password, bool rememberMe);
 
         Task LogoutAsync();
+        Task AddToRoleAsync(ApplicationUser user, string role);
     }
 }

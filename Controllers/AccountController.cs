@@ -25,7 +25,7 @@ namespace Apartment_Management_System.Controllers
             }
 
             return View(new LoginViewModel());
-        }
+        }   
 
         // Login - POST
         [HttpPost]
@@ -34,7 +34,7 @@ namespace Apartment_Management_System.Controllers
         {
             if (!ModelState.IsValid)
                 return View(model);
-
+               
             var result = await _accountService.LoginAsync(
                 model.Email,
                 model.Password,

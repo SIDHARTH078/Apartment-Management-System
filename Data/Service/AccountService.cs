@@ -17,7 +17,7 @@ namespace Apartment_Management_System.Data.Service
         }
 
         public async Task<IdentityResult> RegisterAsync(
-            ApplicationUser user, string password)
+            ApplicationUser user, string password) 
         {
             return await _userManager.CreateAsync(user, password);
         }
@@ -37,6 +37,10 @@ namespace Apartment_Management_System.Data.Service
         public async Task LogoutAsync()
         {
             await _signInManager.SignOutAsync();
+        }
+        public async Task AddToRoleAsync(ApplicationUser user, string role)
+        {
+            await _userManager.AddToRoleAsync(user, role);
         }
     }
 }
